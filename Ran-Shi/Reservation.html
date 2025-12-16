@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ran-Shi Restaurant</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Irish+Grover&family=Lora&family=Kosugi+Maru&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ===== NAV BAR ===== -->
+  <nav>
+<div class="nav-bar"> 
+
+<h1 class="font">Ran-Shi</h1>
+
+<ul>
+<div class="nav-bar1 center1">
+     <li><a href="index.html" class="nav-hover">HOME</a></li>
+<li><a href="About-Us.html" class="nav-hover">ABOUT-US</a></li>
+<li><a href="Menu.html"  class="nav-hover">MENU</a></li>
+<li><a href="Reviews.html"  class="nav-hover">REVIEWS</a></li>
+</div>
+
+<div class="nav-bar2 right">
+<li><a href="Reservation.html"  class="nav-hover">RESERVATION</a></li>
+<li><button  class="contact-us "><a href="index.html#contact-us">CONTACT-US</a></button>
+</li>
+</div>
+</ul>
+</div>
+</nav> 
+
+<!-- ===== ORDER SECTION ===== -->
+<div class="contact" id="contact">
+
+    <h2 class="Order">Food Order</h2>
+
+    <div class="group">
+        <label><h3>Full Name</h3></label>
+        <input type="text" id="fullname" class="text" placeholder="Enter your full name">
+    </div>
+
+    <div class="group">
+        <label><h3>Email Address</h3></label>
+        <input type="email" id="email" class="text" placeholder="Enter your email">
+    </div>
+
+    <div class="group">
+        <label><h3>Phone Number</h3></label>
+        <input type="number" id="phone" class="text" placeholder="Enter your phone number">
+    </div>
+
+    <div class="group">
+        <label><h3>Address</h3></label>
+        <input type="text" id="address" class="text" placeholder="Enter your address">
+    </div>
+
+    <div class="group">
+        <label><h3>Order Details</h3></label>
+        <input type="text" id="order" class="text" placeholder="Enter your request">
+    </div>
+
+    <br><br>
+
+    <div class="order-btn">
+        <button type="button" id="Order-Now-Btn">Order Now</button>
+    </div>
+</div>
+
+<br><br>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+window.onload = function () {
+
+    var orderButton = document.getElementById("Order-Now-Btn");
+    orderButton.onclick = checkOrder;
+
+    function checkOrder() {
+        var name = document.getElementById("fullname");
+        var email = document.getElementById("email");
+        var phone = document.getElementById("phone");
+        var address = document.getElementById("address");
+        var order = document.getElementById("order");
+
+        if (
+            name.value === "" ||
+            email.value === "" ||
+            phone.value === "" ||
+            address.value === "" ||
+            order.value === ""
+        ) {
+            alert("Please complete all fields");
+            return;
+        }
+
+        showSuccessMessage();
+        clearForm(name, email, phone, address, order);
+        changeButton(orderButton);
+    }
+
+    function showSuccessMessage() {
+        alert("Thank you for your order from Ran-Shi Restaurant! Your order will arrive soon 🍽️");
+    }
+
+    function clearForm(name, email, phone, address, order) {
+        name.value = "";
+        email.value = "";
+        phone.value = "";
+        address.value = "";
+        order.value = "";
+    }
+
+    function changeButton(button) {
+        button.textContent = "Order Completed";
+        button.style.backgroundColor = "green";
+        button.style.color = "white";
+
+        setTimeout(function () {
+            button.textContent = "Order Now";
+            button.style.backgroundColor = "#510802";
+            button.style.color = "black";
+        }, 3000);
+    }
+};
+</script>
+
+</body>
+</html>
